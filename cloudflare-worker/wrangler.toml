@@ -6,7 +6,6 @@ compatibility_date = "2026-01-01"
 binding = "AI"
 
 [vars]
-ACCESS_PASSCODE: "SURYANSH_YOU",
 ALLOWED_ORIGIN = "https://omnia4all.github.io"
 # Optional: Set a strict daily message limit per user (0 = rely on Cloudflare account quota only)
 DAILY_MESSAGE_LIMIT = "10000000"
