@@ -129,6 +129,7 @@ Built strictly with modern Vanilla JavaScript (ES6+), HTML5, and Tailwind CSS. Z
    - `manifest.json`, `service-worker.js`, `offline.html`
 2. Push to your `main` branch. GitHub Pages will deploy automatically.
 
+
 ---
 
 ## 📱 Progressive Web App (PWA) Support
