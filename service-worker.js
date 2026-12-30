@@ -1,8 +1,10 @@
-const CACHE_NAME = 'omnia-v2-cache-v1';
+const CACHE_NAME = 'omnia-v2-cache-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './offline.html',
+  './manifest.json',
+  './assets/icon.svg',
   './css/style.css',
   './js/api.js',
   './js/storage.js',

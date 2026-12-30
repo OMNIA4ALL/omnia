@@ -42,9 +42,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.Omnia.proUpgrades) window.Omnia.proUpgrades.init();
   }
 
-  // Optional PWA Service Worker registration (only active if file is explicitly present in multi-file deployment)
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !document.querySelector('meta[name="omnia-standalone"]')) {
-    // Avoid head request 404 on single-file deployments
+    navigator.serviceWorker.register('./service-worker.js').catch((error) => {
+      console.warn('[OMNIA] Service worker registration failed:', error);
+    });
   }
 
   console.log('[OMNIA] v2.0.0 Online — One Universe. Endless Possibilities.');
