@@ -1,0 +1,459 @@
+/* ==========================================================================
+   OMNIA 2.0 — Stripe × Linear × Cartier Luxury Precision Design System
+   Obsidian velvet & warm alabaster surfaces, champagne gold accents,
+   razor-sharp 1px hairlines, restrained optical glass, and editorial serif craft.
+   ========================================================================== */
+
+:root {
+  --lux-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  --lux-font-serif: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+  --lux-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --lux-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --lg-nybar-h: 38px;
+
+  /* Dark Obsidian × Champagne Gold (Linear / Cartier) */
+  --lux-bg: #07080b;
+  --lux-surface: rgba(15, 17, 23, 0.72);
+  --lux-surface-solid: #0d0f14;
+  --lux-surface-hover: rgba(24, 27, 36, 0.86);
+  --lux-border: rgba(255, 255, 255, 0.085);
+  --lux-border-strong: rgba(255, 255, 255, 0.16);
+  --lux-gold: #e2c16b;
+  --lux-gold-soft: rgba(226, 193, 107, 0.14);
+  --lux-gold-border: rgba(226, 193, 107, 0.34);
+  --lux-accent: #6366f1;
+  --lux-specular: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --lux-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.45);
+  --lux-shadow-hover: 0 22px 48px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(226, 193, 107, 0.22);
+  --lux-text-1: #f5f5f7;
+  --lux-text-2: #b4b9c8;
+  --lux-text-3: #7d8599;
+  --lux-input-bg: rgba(10, 12, 18, 0.78);
+}
+
+html.light,
+html:not(.dark) {
+  /* Warm Cartier Alabaster × Stripe Porcelain */
+  --lux-bg: #f8f7f4;
+  --lux-surface: rgba(255, 255, 255, 0.84);
+  --lux-surface-solid: #ffffff;
+  --lux-surface-hover: rgba(255, 255, 255, 0.98);
+  --lux-border: rgba(15, 23, 42, 0.08);
+  --lux-border-strong: rgba(15, 23, 42, 0.16);
+  --lux-gold: #9a7422;
+  --lux-gold-soft: rgba(180, 138, 42, 0.10);
+  --lux-gold-border: rgba(180, 138, 42, 0.32);
+  --lux-specular: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --lux-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --lux-shadow-hover: 0 20px 44px -16px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(154, 116, 34, 0.24);
+  --lux-text-1: #0c0e14;
+  --lux-text-2: #3b4252;
+  --lux-text-3: #64748b;
+  --lux-input-bg: #ffffff;
+}
+
+/* ---------- 1. Architectural Canvas & Subtle Stripe Radial Wash ---------- */
+html, body {
+  overscroll-behavior: none;
+  font-family: var(--lux-font-sans);
+  letter-spacing: -0.011em;
+}
+
+body {
+  background-color: var(--lux-bg) !important;
+  color: var(--lux-text-1);
+  position: relative;
+}
+
+/* Restrained, gallery-grade top atmospheric wash (Stripe/Linear style — zero garish neon) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 42% at 50% -8%, rgba(99, 102, 241, 0.15), transparent 68%),
+    radial-gradient(ellipse 46% 32% at 86% 6%, rgba(226, 193, 107, 0.09), transparent 62%),
+    radial-gradient(ellipse 42% 30% at 14% 12%, rgba(56, 189, 248, 0.07), transparent 60%);
+}
+
+html.light body::before,
+html:not(.dark) body::before {
+  background:
+    radial-gradient(ellipse 75% 42% at 50% -10%, rgba(99, 102, 241, 0.09), transparent 68%),
+    radial-gradient(ellipse 46% 32% at 86% 4%, rgba(212, 175, 55, 0.10), transparent 62%);
+}
+
+/* ---------- 2. Strict Scroll Isolation ---------- */
+body.omnia-scroll-locked {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
+body.omnia-scroll-locked main,
+body.omnia-scroll-locked #main-content {
+  overflow: hidden !important;
+}
+
+#sidebar,
+#mobile-drawer,
+#cmd-palette-modal,
+#cmd-palette-results,
+#assistant-scroll-area,
+#assistant-history-list,
+.overflow-y-auto,
+[role="dialog"] {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- 3. Precision Surfaces & Hairline Architecture ---------- */
+.glass-card,
+.glass-panel {
+  position: relative;
+  background: var(--lux-surface) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.0) 100%) !important;
+  backdrop-filter: blur(22px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
+  border: 1px solid var(--lux-border) !important;
+  box-shadow: var(--lux-shadow), var(--lux-specular) !important;
+  border-radius: 1rem !important;
+  transition: transform 0.24s var(--lux-ease), border-color 0.22s ease, box-shadow 0.24s var(--lux-ease), background-color 0.22s ease;
+}
+
+html.light .glass-card,
+html:not(.dark) .glass-card {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 249, 246, 0.86) 100%) !important;
+}
+
+/* Luxury Ecosystem Cards */
+.cat-card {
+  border-radius: 1rem !important;
+  padding: 1.25rem !important;
+}
+
+.cat-card:hover {
+  transform: translateY(-2px);
+  background: var(--lux-surface-hover) !important;
+  border-color: var(--lux-gold-border) !important;
+  box-shadow: var(--lux-shadow-hover), var(--lux-specular) !important;
+}
+
+/* Signature Academy Card — Champagne Gold Cartier Trim */
+.omnia-academy-card {
+  background: linear-gradient(135deg, rgba(226, 193, 107, 0.10) 0%, rgba(99, 102, 241, 0.08) 55%, rgba(15, 17, 23, 0.82) 100%) !important;
+  border: 1px solid var(--lux-gold-border) !important;
+}
+
+html.light .omnia-academy-card,
+html:not(.dark) .omnia-academy-card {
+  background: linear-gradient(135deg, rgba(254, 249, 231, 0.95) 0%, rgba(238, 242, 255, 0.85) 100%) !important;
+  border: 1px solid var(--lux-gold-border) !important;
+}
+
+/* Top Navigation Bar (Linear precision) */
+.glass-nav,
+header.glass-nav {
+  background: rgba(8, 9, 13, 0.78) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+  border-bottom: 1px solid var(--lux-border) !important;
+  box-shadow: none;
+}
+
+html.light .glass-nav,
+html:not(.dark) .glass-nav {
+  background: rgba(248, 247, 244, 0.84) !important;
+  border-bottom: 1px solid var(--lux-border) !important;
+}
+
+/* Sidebar Rail (Linear minimalist structure) */
+#sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(9, 10, 14, 0.88) !important;
+  backdrop-filter: blur(24px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+  border-right: 1px solid var(--lux-border) !important;
+  border-radius: 0 !important;
+}
+
+html.light #sidebar,
+html:not(.dark) #sidebar {
+  background: rgba(252, 251, 249, 0.92) !important;
+  border-right: 1px solid var(--lux-border) !important;
+}
+
+.nav-item {
+  border-radius: 0.625rem !important;
+  font-size: 0.8125rem !important;
+  letter-spacing: -0.01em;
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(226, 193, 107, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+  border: 1px solid var(--lux-gold-border) !important;
+  color: var(--lux-gold) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.light .nav-item.active,
+html:not(.dark) .nav-item.active {
+  background: linear-gradient(90deg, rgba(180, 138, 42, 0.12) 0%, rgba(255, 255, 255, 0.9) 100%) !important;
+  border: 1px solid var(--lux-gold-border) !important;
+  color: #7c5c16 !important;
+}
+
+/* Editorial Hero Banner (Cartier × Stripe) */
+#sec-home > div:first-child {
+  background: linear-gradient(140deg, rgba(19, 22, 32, 0.92) 0%, rgba(13, 15, 22, 0.88) 60%, rgba(30, 26, 18, 0.72) 100%) !important;
+  border: 1px solid var(--lux-border-strong) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 28px 64px -26px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html.light #sec-home > div:first-child,
+html:not(.dark) #sec-home > div:first-child {
+  background: linear-gradient(140deg, #ffffff 0%, #faf8f3 65%, #f5efe0 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff !important;
+}
+
+#hero-greeting {
+  font-family: var(--lux-font-serif), var(--lux-font-sans);
+  font-weight: 400 !important;
+  letter-spacing: -0.02em !important;
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem) !important;
+  line-height: 1.08 !important;
+  background: linear-gradient(115deg, #ffffff 0%, #f3ece0 55%, #e2c16b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.light #hero-greeting,
+html:not(.dark) #hero-greeting {
+  background: linear-gradient(115deg, #0c0e14 0%, #1e293b 62%, #9a7422 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Primary Buttons — Stripe Precision */
+.bg-indigo-600 {
+  border-radius: 0.625rem !important;
+  background-image: linear-gradient(180deg, #5b5ef4 0%, #4648e5 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 4px 14px -4px rgba(70, 72, 229, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  font-weight: 500 !important;
+}
+
+.bg-indigo-600:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+/* Command Palette (Linear ⌘K style) */
+#cmd-palette-modal > div {
+  background: rgba(13, 15, 21, 0.94) !important;
+  backdrop-filter: blur(28px) !important;
+  -webkit-backdrop-filter: blur(28px) !important;
+  border: 1px solid var(--lux-border-strong) !important;
+  box-shadow: 0 36px 90px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  border-radius: 1rem !important;
+}
+
+/* OMNIA Academy Segmented Luxury Tab Bar */
+.omnia-academy-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding: 0.375rem;
+  border-radius: 0.875rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--lux-border);
+}
+
+html.light .omnia-academy-tabs,
+html:not(.dark) .omnia-academy-tabs {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.omnia-academy-tab {
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.625rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--lux-text-2);
+  border: 1px solid transparent;
+  transition: all 0.2s var(--lux-ease);
+  white-space: nowrap;
+}
+
+.omnia-academy-tab:hover {
+  color: var(--lux-text-1);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.omnia-academy-tab.active {
+  background: var(--lux-gold-soft);
+  border-color: var(--lux-gold-border);
+  color: var(--lux-gold);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Inputs & Selects */
+input[type="text"],
+input[type="number"],
+input[type="url"],
+input[type="search"],
+input[type="password"],
+textarea,
+select {
+  background-color: var(--lux-input-bg);
+  border-color: var(--lux-border);
+  max-width: 100%;
+  min-width: 0;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--lux-gold-border) !important;
+  outline: none;
+}
+
+/* World Intelligence & News RSS Dropdown Safeguards */
+#sec-world .grid > div,
+#sec-world .flex { min-width: 0; }
+#world-curr-from,
+#world-curr-to {
+  min-width: 0 !important;
+  width: 100% !important;
+  flex: 1 1 0% !important;
+  text-overflow: ellipsis;
+}
+#news-custom-cat {
+  min-width: 132px !important;
+  flex-shrink: 0 !important;
+}
+
+/* ---------- 4. High-Contrast Light Mode ---------- */
+html.light .text-slate-100,
+html:not(.dark) .text-slate-100 { color: #0c0e14 !important; }
+html.light .text-slate-200,
+html:not(.dark) .text-slate-200 { color: #1e2430 !important; }
+html.light .text-slate-300,
+html:not(.dark) .text-slate-300 { color: #3b4252 !important; }
+html.light .text-slate-400,
+html:not(.dark) .text-slate-400 { color: #64748b !important; }
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900,
+html:not(.dark) .bg-slate-900\/80,
+html:not(.dark) .bg-slate-900\/60,
+html:not(.dark) .bg-slate-900\/50,
+html:not(.dark) .bg-slate-900 {
+  background-color: #ffffff !important;
+  color: #0c0e14;
+}
+html.light .bg-slate-800,
+html.light .bg-slate-800\/80,
+html.light .bg-slate-800\/50,
+html:not(.dark) .bg-slate-800,
+html:not(.dark) .bg-slate-800\/80,
+html:not(.dark) .bg-slate-800\/50 {
+  background-color: #f1f0ec !important;
+  color: #1e2430;
+}
+html.light .bg-indigo-600,
+html.light .bg-emerald-600,
+html.light .bg-rose-600,
+html:not(.dark) .bg-indigo-600,
+html:not(.dark) .bg-emerald-600,
+html:not(.dark) .bg-rose-600 {
+  color: #ffffff !important;
+}
+
+/* ---------- 6. OMNIA Intelligence Precision Chat Shell ---------- */
+#sec-assistant {
+  margin: -0.75rem -0.75rem 0 !important;
+}
+@media (min-width: 768px) {
+  #sec-assistant {
+    margin: -1.5rem -1.25rem 0 !important;
+  }
+}
+
+#sec-assistant .omnia-chat-shell {
+  height: calc(100dvh - 4rem - var(--lg-nybar-h, 38px)) !important;
+  min-height: 460px !important;
+  border-radius: 1rem !important;
+  background: rgba(11, 13, 18, 0.88) !important;
+  backdrop-filter: blur(24px) !important;
+  border: 1px solid var(--lux-border) !important;
+  box-shadow: var(--lux-shadow), var(--lux-specular) !important;
+}
+
+html.light #sec-assistant .omnia-chat-shell,
+html:not(.dark) #sec-assistant .omnia-chat-shell {
+  background: #ffffff !important;
+}
+
+#sec-assistant .omnia-chat-header,
+#sec-assistant #assistant-auth-gate,
+#sec-assistant #assistant-speech-bar,
+#sec-assistant .omnia-composer-wrap {
+  flex-shrink: 0 !important;
+}
+
+#sec-assistant .omnia-chat-scroll {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overscroll-behavior: contain;
+}
+
+#sec-assistant .omnia-composer-wrap {
+  padding: 0.5rem 0.75rem calc(0.65rem + env(safe-area-inset-bottom, 0px)) !important;
+  background: transparent !important;
+}
+
+#sec-assistant .omnia-composer-box {
+  border-radius: 1.25rem !important;
+  background: rgba(19, 22, 31, 0.92) !important;
+  border: 1px solid var(--lux-border-strong) !important;
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65), var(--lux-specular) !important;
+}
+
+html.light #sec-assistant .omnia-composer-box,
+html:not(.dark) #sec-assistant .omnia-composer-box {
+  background: #faf9f6 !important;
+  border-color: var(--lux-border-strong) !important;
+}
+
+@media (max-width: 639px) {
+  #sec-assistant { margin: -0.75rem -0.75rem -0.75rem !important; }
+  #sec-assistant .omnia-chat-shell {
+    height: calc(100dvh - 3.6rem - var(--lg-nybar-h, 38px)) !important;
+    border-radius: 0.85rem !important;
+  }
+  #gemini-status-badge,
+  #assistant-quota-badge { display: none !important; }
+}
+
+/* ---------- 7. QR Code Clean Frame Preview ---------- */
+#qr-canvas {
+  background: #ffffff;
+  border-radius: 0.875rem;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+  max-width: 240px !important;
+  max-height: 240px !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 auto;
+  display: block;
+}
